@@ -1,0 +1,10 @@
+id: targeted-rewrite
+name: 定向重写
+version: 1.0.0
+kind: workflow
+stage: [rewrite]
+intents: [rewrite_script]
+triggers: [重写, 修改, 不达标, 自动修改]
+inputs: [episode_script, review_findings, protected_facts]
+outputs: [revised_script, rewrite_record]
+enabled: true

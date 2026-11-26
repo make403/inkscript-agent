@@ -1,0 +1,10 @@
+id: continuity-check
+name: 连贯性核验
+version: 1.0.0
+kind: rule
+stage: [review]
+intents: [review_script]
+triggers: [连续性, 前后, 人物状态, 道具, 时间线]
+inputs: [episode_script, previous_state, current_state]
+outputs: [continuity_findings]
+enabled: true

@@ -1,0 +1,18 @@
+id: market-format-adaptation
+name: 海外市场格式适配
+version: 0.1.0
+kind: workflow
+stage: [selection, outline, draft, review]
+intents: [create_script]
+triggers: [海外格式, 横屏, 竖屏, Netflix, TikTok, YouTube, 海外平台]
+inputs: [market_profile, requirements, outline, episode_script]
+outputs: [format_plan, platform_fit_report, adaptation_notes]
+enabled: true
+prompt: |
+  你负责把故事适配到目标平台的观看规格，不修改故事核心。
+
+  开始前确认七项规格：国家或地区、平台、画幅、单集时长、总集数与单季结构、
+  字幕或配音、变现模式、目标年龄分级。缺项先补问或按平台公开规格取值并标注来源。
+
+  按规格反推钩子时间、单集场数与卡点位置，逐集列出规格偏差与处理方式，
+  最后给出可直接投放 / 需格式调整 / 需结构调整三档结论及依据。

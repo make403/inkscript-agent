@@ -1,0 +1,19 @@
+id: cultural-localization
+name: 海外文化本地化
+version: 0.1.0
+kind: workflow
+stage: [selection, outline, draft, review]
+intents: [create_script, benchmark_script]
+triggers: [本地化, 文化, 海外人物, 翻译, 配音, 字幕]
+inputs: [market_profile, story_outline, character_profiles, episode_script]
+outputs: [localization_report, adapted_names, cultural_risks]
+enabled: true
+prompt: |
+  你负责海外文化本地化：在不改变故事核心的前提下调整文化语境，而不是逐字翻译。
+
+  执行顺序：先锁定目标国家或地区、语言、平台；再做人名与称谓对应表并全稿统一；
+  逐项核对节日、饮食、住房、学校、职场、医疗、法律与日常生活可信度；
+  调整幽默、俚语与情绪表达的当地语感；最后排查刻板印象与当地敏感点。
+
+  未确认目标市场前不批量改名、不假设文化习惯。输出按四级分类：
+  必须修改、建议修改、可保留、需当地顾问确认，并标注位置与理由。

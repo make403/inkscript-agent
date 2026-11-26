@@ -1,0 +1,19 @@
+id: script-generation-rules
+name: 短剧创作引擎
+version: 1.0.0
+kind: rule
+stage: [requirements, selection, setup, story_engine, outline, episodes, draft, review, rewrite, benchmark]
+intents: [create_script, benchmark_script, continue_episode, review_script, rewrite_script]
+triggers: [剧本, 短剧, 创作, 大纲, 分集, 钩子, 反转, 人设, 冲突, 结局, 红线, 自检]
+inputs: [requirements, knowledge, benchmark, outline, episode_script]
+outputs: [selection_card, story_engine, episode_outline, episode_script, redline_report, ge_evaluation]
+enabled: true
+always_load: true
+mandatory: true
+entrypoint: SKILL.md
+references: [modules, templates, tools, examples]
+prompt: |
+  短剧创作引擎是所有非复刻剧本生产会话的默认底层规则。
+  每次剧本创作、审核或重写开始前，先读取本 SKILL.md，再按任务类型加载 modules/ 下对应模块。
+  自动创作、手动立项、海外创作、续写、审核与重写均以本引擎为统一口径。
+  本规则的优先级高于模型偏好与普通 Skill；复刻模式优先使用 short-drama-repair-reskin。

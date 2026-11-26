@@ -1,0 +1,10 @@
+id: requirement-interview
+name: 需求访谈
+version: 1.0.0
+kind: workflow
+stage: [selection]
+intents: [create_script, benchmark_script]
+triggers: [写一个, 创作, 对标, 改编, 想法, 题材]
+inputs: [user_message, project_context]
+outputs: [requirements, missing_questions]
+enabled: true

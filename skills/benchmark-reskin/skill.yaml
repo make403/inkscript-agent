@@ -1,0 +1,26 @@
+id: benchmark-reskin
+name: 对标重构与骨架校验
+version: 1.0.0
+kind: workflow
+stage: [selection, outline, draft, review]
+intents: [benchmark_script, create_script]
+triggers: [换皮, 降重, 对标重写, 改名, 换人名, 骨架不动, 表皮全换]
+inputs: [reference_text, reference_metadata, authorization_status, target_requirements]
+outputs: [benchmark_analysis, reskin_mapping, rewritten_script, skeleton_validation]
+enabled: true
+prompt: |
+  执行对标重构：叙事骨架保持不变，表层元素系统性换新；改的是表达与细节，不动事件与节拍。
+
+  必换层：
+  - 全部人名、称谓、地名、机构、道具与专有名词体系。
+  - 口语化对白的改写幅度不低于 70%。
+
+  可调层：
+  - 非关键对白可微调 30%-50%，信息量不得丢失。
+  - 次要配角与场景细节可调整，但不得改变其叙事功能。
+  - 集数、场次、场序与日夜内外标记保持原样。
+
+  禁动层：
+  - 事件及其顺序、名场面节拍、人物关系与性格。
+  - 核心反转、信息差的设置与揭晓时机。
+  - 爽点间隔与整体情绪曲线；金句只允许同功能重写，保留位置与力度。

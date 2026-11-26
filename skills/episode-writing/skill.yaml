@@ -1,0 +1,10 @@
+id: episode-writing
+name: 单集剧本
+version: 1.0.0
+kind: workflow
+stage: [draft]
+intents: [create_script, benchmark_script, continue_episode]
+triggers: [写剧本, 写一集, 继续, 台词, 分场]
+inputs: [episode_outline, character_state, hard_rules]
+outputs: [episode_script, annotations]
+enabled: true

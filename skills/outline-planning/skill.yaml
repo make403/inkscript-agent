@@ -1,0 +1,10 @@
+id: outline-planning
+name: 分集大纲
+version: 1.0.0
+kind: workflow
+stage: [outline]
+intents: [create_script, benchmark_script]
+triggers: [大纲, 分集, 故事走向, 卡点]
+inputs: [story_engine, requirements]
+outputs: [episode_outline, hook_map, handoff_map]
+enabled: true

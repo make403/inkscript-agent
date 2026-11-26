@@ -1,0 +1,10 @@
+id: benchmark-analysis
+name: 参考作品机制拆解
+version: 1.0.0
+kind: knowledge
+stage: [selection]
+intents: [benchmark_script]
+triggers: [对标, 参考, 类似, 借鉴结构, 复刻]
+inputs: [reference_text, reference_metadata]
+outputs: [hook_map, structure_map, character_map, differentiation_options, reskin_boundary, register_profile]
+enabled: true

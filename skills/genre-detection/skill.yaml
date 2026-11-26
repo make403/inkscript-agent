@@ -1,0 +1,10 @@
+id: genre-detection
+name: 类型识别
+version: 1.0.0
+kind: knowledge
+stage: [selection]
+intents: [create_script]
+triggers: [类型, 题材, 家庭, 悬疑, 甜宠, 逆袭, 复仇, 修仙, 年代]
+inputs: [user_message, requirements]
+outputs: [genre_profile, candidate_skills]
+enabled: true

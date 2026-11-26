@@ -1,0 +1,10 @@
+id: creative-selection
+name: 选型与防雷同
+version: 1.0.0
+kind: workflow
+stage: [selection]
+intents: [create_script, benchmark_script]
+triggers: [选型, 故事方向, 差异化, 不雷同]
+inputs: [requirements, genre_profile, corpus_candidates]
+outputs: [combo, story_engine, differentiation_report]
+enabled: true

@@ -1,0 +1,116 @@
+{
+  "name": "inkscript-studio",
+  "version": "1.0.0",
+  "description": "InkScript 墨剧工坊：面向编剧的对话式短剧创作桌面 Agent（开源版）",
+  "author": "InkScript Contributors",
+  "type": "module",
+  "main": "electron/main.mjs",
+  "scripts": {
+    "dev": "concurrently -k -n renderer,electron -c cyan,green \"npm:dev:renderer\" \"npm:dev:electron\"",
+    "dev:renderer": "vite --config vite.config.mjs",
+    "dev:electron": "wait-on tcp:5173 && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron .",
+    "build": "vite build --config vite.config.mjs",
+    "start": "electron .",
+    "test": "node --test server/**/*.test.mjs",
+    "package:win": "npm run build && electron-builder --win --x64",
+    "package:test:win": "npm run build && electron-builder --win --x64 -c.appId=com.inkscript.studio.test -c.productName=InkScript 墨剧工坊（测试版） -c.artifactName=InkScript 墨剧工坊-测试版-Setup-${version}.${ext} -c.extraMetadata.name=inkscript-studio-test -c.directories.output=release-test",
+    "package:client": "node scripts/package-client.mjs",
+    "package:client:mac": "node scripts/package-client-mac.mjs",
+    "package:source": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-source.ps1",
+    "package:dir": "npm run build && electron-builder --dir",
+    "verify:release": "node scripts/verify-release.mjs",
+    "sync:manual-taxonomy": "node scripts/sync-manual-taxonomy.mjs"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.3.0",
+    "better-sqlite3": "^13.0.3",
+    "fastify": "^5.12.5",
+    "mammoth": "^1.13.0",
+    "pdf-parse": "^2.4.5",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "word-extractor": "^1.0.4",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.1.1",
+    "concurrently": "^10.0.5",
+    "cross-env": "^10.1.0",
+    "electron": "^44.4.3",
+    "electron-builder": "^26.15.3",
+    "vite": "^8.3.0",
+    "wait-on": "^9.1.0"
+  },
+  "build": {
+    "appId": "com.inkscript.studio",
+    "productName": "InkScript 墨剧工坊",
+    "artifactName": "InkScript-Setup-${version}.${ext}",
+    "asar": false,
+    "npmRebuild": false,
+    "nodeGypRebuild": false,
+    "buildDependenciesFromSource": false,
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "release",
+      "buildResources": "resources"
+    },
+    "files": [
+      "electron/**/*",
+      "server/**/*",
+      "presets/**/*",
+      "skills/**/*",
+      "renderer/dist/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/better-sqlite3/**"
+    ],
+    "extraResources": [
+      {
+        "from": "resources",
+        "to": "resources"
+      }
+    ],
+    "win": {
+      "icon": "icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico",
+      "installerHeaderIcon": "icon.ico"
+    }
+  },
+  "overrides": {
+    "argparse": "2.0.1"
+  },
+  "allowScripts": {
+    "better-sqlite3@13.0.3": true,
+    "electron-winstaller@5.4.0": true
+  },
+  "license": "MIT",
+  "keywords": [
+    "electron",
+    "ai-agent",
+    "screenwriting",
+    "short-drama",
+    "fastify",
+    "react"
+  ],
+  "homepage": "https://github.com/make403/inkinkScript",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/make403/inkinkScript.git"
+  }
+}

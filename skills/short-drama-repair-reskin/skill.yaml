@@ -1,0 +1,28 @@
+id: short-drama-repair-reskin
+name: 剧本修复与重构
+version: 1.0.0
+kind: workflow
+stage:
+  - benchmark
+  - repair
+  - reskin
+  - review
+triggers:
+  - 修复换皮
+  - 阶段一
+  - 阶段二
+  - 阶段一＋阶段二
+  - 换皮
+  - 降重
+  - 修复剧本
+  - 规整稿
+intents:
+  - benchmark_script
+  - repair_script
+  - reskin_script
+enabled: true
+prompt: |
+  复刻模式的首选 Skill，两阶段一步跑完，不逐阶段确认。
+  阶段一（修复）：把来源稿规整为标准剧本格式，补齐缺失的场次信息，修正格式与标点问题，不改剧情。
+  阶段二（重构）：在骨架不变的前提下系统性替换表层元素（人名、称谓、地名、机构、道具与口语对白），
+  事件顺序、反转时机、爽点间隔与情绪曲线保持不变。交付时附骨架一致性校验结果。

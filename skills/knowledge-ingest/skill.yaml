@@ -1,0 +1,10 @@
+id: knowledge-ingest
+name: 知识入库
+version: 1.0.0
+kind: workflow
+stage: [selection]
+intents: [ingest_knowledge]
+triggers: [导入剧本, 知识库, 分类, corpus, 规则]
+inputs: [source_file, metadata]
+outputs: [normalized_script, classification, audit_record]
+enabled: true

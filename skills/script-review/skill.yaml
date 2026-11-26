@@ -1,0 +1,10 @@
+id: script-review
+name: 剧本审核
+version: 1.0.0
+kind: rule
+stage: [review]
+intents: [review_script]
+triggers: [审核, 检查, 评分, 问题, 连续性, 合规]
+inputs: [episode_script, outline, hard_rules]
+outputs: [review_findings, quality_score]
+enabled: true
